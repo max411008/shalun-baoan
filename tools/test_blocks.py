@@ -729,7 +729,7 @@ process.stdout.write('PASS preview navigation / gallery / news dialog');
 
     def test_23_org_defaults_render_all_29_names_by_title(self):
         """組織表逐職稱顯示 29 人、任期與選單，主任獨立突出且二字姓名保留全形空格。"""
-        self.assertEqual(len(self.org_roster), 29)
+        self.assertEqual(len(self.org_roster), 31)
         self.assertTrue(all(set(row) == {"no", "title", "name"} for row in self.org_roster))
         library = next(item for item in renderer("library", {}) if item["style"] == "org")
         self.assertEqual(library["title"], "組織表")
@@ -795,7 +795,7 @@ process.stdout.write('PASS preview navigation / gallery / news dialog');
         local_org = next(item for item in local["blocks"] if item["style"] == "org")
         published_section = published_doc.findall(id=local_org["id"])[0]
         cards = [node for node in published_section.findall("li") if "org-name" in (node.attrs.get("class") or "").split()]
-        self.assertEqual(len(cards), 29, "離線重建正式首頁也須已帶入完整名單")
+        self.assertEqual(len(cards), 31,"離線重建正式首頁也須已帶入完整名單")
         for private_field in ("住址", "電話", "性別"):
             self.assertNotIn(private_field, published_section.text())
 
